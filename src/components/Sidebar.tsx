@@ -127,7 +127,7 @@ export default function Sidebar({
   // Copy share link
   const handleCopyLink = useCallback(
     (slug: string) => {
-      const url = `${window.location.origin}/share/${slug}`;
+      const url = `${window.location.origin}/share?p=${slug}`;
       navigator.clipboard.writeText(url);
       alert(`Link copied!\n${url}`);
     },

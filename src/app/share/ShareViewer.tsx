@@ -27,7 +27,6 @@ export default function ShareViewer({ slug }: Props) {
   const [loading, setLoading] = useState(true);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  // Load project
   useEffect(() => {
     (async () => {
       try {
@@ -35,9 +34,7 @@ export default function ShareViewer({ slug }: Props) {
         setProject(p);
         const f = await getFiles(p.id);
         setFiles(f);
-        if (f.length > 0) {
-          setActiveFile(f[0]);
-        }
+        if (f.length > 0) setActiveFile(f[0]);
       } catch {
         setError("Project not found");
       }
@@ -45,7 +42,6 @@ export default function ShareViewer({ slug }: Props) {
     })();
   }, [slug]);
 
-  // Render markdown when file changes
   useEffect(() => {
     if (!activeFile) return;
     renderMarkdown(activeFile.content).then((result) => {
@@ -55,7 +51,6 @@ export default function ShareViewer({ slug }: Props) {
     getHighlights(activeFile.id).then(setHighlights).catch(console.error);
   }, [activeFile]);
 
-  // Active heading tracking
   useEffect(() => {
     if (!contentRef.current || toc.length === 0) return;
     const observer = new IntersectionObserver(
@@ -73,9 +68,7 @@ export default function ShareViewer({ slug }: Props) {
   if (loading) {
     return (
       <div className="empty-state">
-        <div className="empty-state-content">
-          <p>Loading...</p>
-        </div>
+        <div className="empty-state-content"><p>Loading...</p></div>
       </div>
     );
   }
@@ -93,7 +86,6 @@ export default function ShareViewer({ slug }: Props) {
 
   return (
     <div className="app-shell">
-      {/* Sidebar */}
       <aside className="sidebar">
         <div className="sidebar-tabs">
           <div className="sidebar-tab active" style={{ cursor: "default" }}>
@@ -104,13 +96,10 @@ export default function ShareViewer({ slug }: Props) {
             </svg>
           </div>
         </div>
-
         <div className="sidebar-panel">
           <div className="sidebar-header">
             <span className="sidebar-label">{project.name}</span>
           </div>
-
-          {/* File list */}
           <ul className="file-list">
             {files.map((f) => (
               <li key={f.id}>
@@ -127,8 +116,6 @@ export default function ShareViewer({ slug }: Props) {
               </li>
             ))}
           </ul>
-
-          {/* ToC */}
           {toc.length > 0 && (
             <>
               <div className="sidebar-header" style={{ marginTop: "1rem" }}>
@@ -136,12 +123,7 @@ export default function ShareViewer({ slug }: Props) {
               </div>
               <ul className="toc-list">
                 {toc.map((item) => (
-                  <li
-                    key={item.id}
-                    className={`toc-item toc-level-${item.level} ${
-                      activeId === item.id ? "toc-active" : ""
-                    }`}
-                  >
+                  <li key={item.id} className={`toc-item toc-level-${item.level} ${activeId === item.id ? "toc-active" : ""}`}>
                     <a href={`#${item.id}`}>{item.text}</a>
                   </li>
                 ))}
@@ -151,7 +133,6 @@ export default function ShareViewer({ slug }: Props) {
         </div>
       </aside>
 
-      {/* Main */}
       <div className="reader-main">
         <header className="reader-toolbar">
           <div className="toolbar-left">
@@ -161,34 +142,18 @@ export default function ShareViewer({ slug }: Props) {
             </span>
           </div>
           <div className="toolbar-right">
-            <span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
-              Shared · Read-only
-            </span>
+            <span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>Shared · Read-only</span>
           </div>
         </header>
-
         <div className="manuscript-wrapper">
-          <article
-            className="manuscript"
-            ref={contentRef}
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
+          <article className="manuscript" ref={contentRef} dangerouslySetInnerHTML={{ __html: html }} />
         </div>
-
-        {/* Highlight panel */}
         {highlights.length > 0 && (
           <div className="highlight-panel">
             <h4 className="hp-title">Highlights & Notes</h4>
             <ul className="hp-list">
               {highlights.map((h) => (
-                <li
-                  key={h.id}
-                  className="hp-item"
-                  style={{
-                    borderLeftColor:
-                      { amber: "#fef3c7", blue: "#dbeafe", green: "#dcfce7", pink: "#fce7f3" }[h.color] || "#fef3c7",
-                  }}
-                >
+                <li key={h.id} className="hp-item" style={{ borderLeftColor: { amber: "#fef3c7", blue: "#dbeafe", green: "#dcfce7", pink: "#fce7f3" }[h.color] || "#fef3c7" }}>
                   <p className="hp-text">&ldquo;{h.text}&rdquo;</p>
                   {h.note && <p className="hp-note">{h.note}</p>}
                 </li>
