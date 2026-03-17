@@ -253,21 +253,24 @@ body {
   border: none;
   border-radius: 6px;
   font-size: 0.82rem;
-  color: var(--text-secondary);
+  color: #475569;
   cursor: pointer;
   text-align: left;
   transition: all 0.1s ease;
+  font-family: 'Inter', system-ui, sans-serif;
 }
-.file-item:hover { background: rgba(0,0,0,0.04); color: var(--text-primary); }
+.file-item:hover { background: rgba(0,0,0,0.04); color: #1e293b; }
 .file-item.file-active {
-  background: var(--accent-light);
-  color: var(--accent);
+  background: #fef3c7;
+  color: #92400e;
   font-weight: 500;
 }
+.file-item svg { flex-shrink: 0; color: inherit; }
 .file-item span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: inherit;
 }
 
 /* ─── ToC ─── */
